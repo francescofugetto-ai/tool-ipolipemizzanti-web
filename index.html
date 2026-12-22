@@ -428,7 +428,7 @@ html.js.motore-ko #nomotore{display:block}
 
 <div class="foot">
   <strong>Fonti.</strong> Mach F, Baigent C, Catapano AL, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias: lipid modification to reduce cardiovascular risk. <em>Eur Heart J</em> 2020;41:111–188, e il supplementare — classi delle righe pp. 132–163 e Suppl. p. 13; dosi di ezetimibe (p. 140), colestiramina (p. 140) e n-3 (pp. 143, 152); Tab. 10, p. 139. Mach F, Koskinas KC, Roeters van Lennep JE, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2025;46:4359–4378 — prevale dove cambia: classi pp. 4369–4373, dosi di acido bempedoico (p. 4367), icosapent etile e volanesorsen (p. 4372). A confronto nella parte del bambino, mai fuso: Wiegman A, et al. Familial hypercholesterolaemia in children and adolescents: a European Atherosclerosis Society consensus statement. <em>Eur Heart J</em> 2026;47:3324–3341, doi:10.1093/eurheartj/ehag382 — Tab. 1, p. 3328, Tab. 3, p. 3334, pp. 3326, 3331, 3337.<br>
-  <strong>Schede tecniche</strong>, lette il 21/11/2026 e citate per principio attivo, con l'autorità e la data del testo nella riga «In Italia» di ogni molecola. Disponibilità e carenze: Banca dati farmaci AIFA, 21/11/2026. Ogni numero mostrato porta la sua fonte; le dosi sono quelle del prontuario del capitolo.<br><br>
+  <strong>Schede tecniche</strong>, lette il 21/11/2026 (inclisiran riletta il 23/12/2026) e citate per principio attivo, con l'autorità e la data del testo nella riga «In Italia» di ogni molecola. Disponibilità e carenze: Banca dati farmaci AIFA, 21/11/2026. Ogni numero mostrato porta la sua fonte; le dosi sono quelle del prontuario del capitolo.<br><br>
   Strumento personale di studio e consultazione: <strong>non sceglie la terapia, e non sostituisce né lo specialista né la scheda tecnica</strong>. Calcola la clearance di Cockcroft-Gault nell'adulto e le dosi per peso. Non salva i dati e non li invia in rete.
 </div>
 </div>
@@ -955,8 +955,8 @@ html.js.motore-ko #nomotore{display:block}
       inc:[] },
 
     inclisiran:{ mol:"inclisiran", nome:"Inclisiran", sott:"piccolo RNA interferente contro PCSK9, sottocute", usi:"inclisiran", fegCrit:true, fissa:true,
-      ind:[ IND("g", "Ipercolesterolemia primaria o mista, HeFH da 12 anni; nessuna indicazione di riduzione degli eventi, nessuna HoFH", "", 0, "<b>284 mg</b> s.c. all'inizio, a 3 mesi, poi <b>ogni 6 mesi</b>, somministrato da un operatore sanitario; dose saltata da più di 3 mesi: si ricomincia lo schema. LDL-C circa −50% nei trial di fase III" + pg(FU(4368)), SC.inc + ", § 4.1, 4.2", "284 mg s.c. all'inizio, a 3 mesi, poi ogni 6 mesi") ],
-      it:"<b>In commercio</b> (siringa da 284 mg), classe A; in UE dal 03/08/2026 nella HeFH dai 12 anni" + pg(AIFA), sch:"inclisiran · EMA · 16/07/2026",
+      ind:[ IND("g", "Ipercolesterolemia primaria o mista, HeFH da 12 anni; nessuna indicazione di riduzione degli eventi, nessuna HoFH", "", 0, "<b>284 mg</b> s.c. all'inizio, a 3 mesi, poi <b>ogni 6 mesi</b>, somministrato da un operatore sanitario; se questi lo ritiene appropriato e dopo istruzioni adeguate, l'adulto può farselo da sé, e chi si prende cura di un adulto o di un adolescente può farglielo, solo con la siringa preriempita con protezione dell'ago; dose saltata da più di 3 mesi: si ricomincia lo schema. LDL-C circa −50% nei trial di fase III" + pg(FU(4368)), SC.inc + ", § 4.1, 4.2", "284 mg s.c. all'inizio, a 3 mesi, poi ogni 6 mesi") ],
+      it:"<b>In commercio</b> (siringa da 284 mg), classe A; in UE dal 03/08/2026 nella HeFH dai 12 anni" + pg(AIFA), sch:"inclisiran · EMA · 07/12/2026",
       grav:"Meglio evitarlo; allattamento: decidere" + st("inc", "4.6"),
       ci:"Nessuna oltre l'ipersensibilità" + st("inc", "4.3") + ".",
       mon:"Nessun esame di sicurezza; dose saltata da più di 3 mesi: si ricomincia lo schema" + st("inc", "4.2, 4.4") + ".",
@@ -1399,7 +1399,7 @@ html.js.motore-ko #nomotore{display:block}
       if (a < 12) return BN("Sotto 12 anni non stabilito" + st("inc", "4.2") + ".");
       if (!s.fh) return BM(FH_MANCA);
       if (s.fh === "ho") return BN("Nella HoFH non stabilito" + st("inc", "4.1") + ".");
-      return BD("HeFH da 12 anni (in UE dal 03/08/2026); nell'adolescente l'esposizione è più alta" + st("inc", "4.2, 5.2") + ".", "284 mg all'inizio, a 3 mesi, poi ogni 6 mesi: la dose dell'adulto");
+      return BD("HeFH da 12 anni (in UE dal 03/08/2026); nell'adolescente l'esposizione è più alta. La fa l'operatore sanitario o, se questi lo ritiene appropriato e dopo istruzioni adeguate, chi si prende cura dell'adolescente, non l'adolescente da sé; solo con la siringa preriempita con protezione dell'ago" + st("inc", "4.2, 5.2") + ".", "284 mg all'inizio, a 3 mesi, poi ogni 6 mesi: la dose dell'adulto");
     },
     colestiramina:function () { return BN("«Un dosaggio preciso nei bambini non è stato stabilito»: la dose si decide caso per caso, partendo da una al giorno; nessuna età minima né dose per peso" + st("col", "4.2") + "."); },
     fenofibrato:function () { return BN("Non raccomandato sotto i 18 anni, sicurezza ed efficacia non stabilite" + st("fen", "4.2") + "."); },
@@ -1896,7 +1896,7 @@ html.js.motore-ko #nomotore{display:block}
     pitavastatina:"HeFH da 6 anni: 1 mg/die; massimo 2 mg/die fino a 9 anni, 4 mg/die da 10; in Italia solo la 1 mg. Sotto 6 anni non stabilita" + st("pit", "4.2"),
     alirocumab:"HeFH da 8 anni: sotto 50 kg 150 mg ogni 4 settimane (fino a 75 mg ogni 2 settimane); da 50 kg 300 mg ogni 4 settimane (fino a 150 mg ogni 2 settimane). Sotto 8 anni e nella HoFH non indicato" + st("ali", "4.2"),
     evolocumab:"HeFH e HoFH da 10 anni: la dose dell'adulto, senza aggiustamento per peso. Sotto 10 anni non stabilito" + st("evo", "4.2"),
-    inclisiran:"HeFH da 12 anni: la dose dell'adulto. Sotto 12 anni e nella HoFH non stabilito" + st("inc", "4.2"),
+    inclisiran:"HeFH da 12 anni: la dose dell'adulto; l'adolescente non se la fa da sé. Sotto 12 anni e nella HoFH non stabilito" + st("inc", "4.2"),
     evinacumab:"HoFH da 6 mesi: 15 mg/kg e.v. ogni 4 settimane (fra 6 mesi e 5 anni da un modello farmacocinetico); la raccomandazione del FU (IIa B) parte da 5 anni" + pg(FU(4369)) + ". Sotto 6 mesi non stabilito: nessuna dose" + st("evi", "4.2"),
     lomitapide:"HoFH da 5 anni: 5–10 anni da 2 mg fino a 20 mg (30 mg dopo 6 mesi); 11–15 anni da 2 mg fino a 40 mg; 16–17 anni da 5 mg fino a 40 mg — la capsula da 2 mg non è in commercio in Italia" + st("lom", "4.2")
   };
