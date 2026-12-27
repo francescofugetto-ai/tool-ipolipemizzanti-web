@@ -950,18 +950,18 @@ html.js.motore-ko #nomotore{display:block}
       inc:["<b>Rene.</b> Valgono le soglie della rosuvastatina (ClCr < 30 controindicata): lettura nostra, la nota letta non riporta una regola propria della combinazione (prontuario, gruppo 3).",
            "<b>Tetti.</b> Sono quelli della rosuvastatina." + LN_COMB] },
 
-    bempedoico:{ mol:"bempedoico", nome:"Acido bempedoico", sott:"inibitore dell'ATP-citrato liasi, per bocca", usi:"bempedoico", epat:true, egfr:true, fegCrit:true, fissa:true,
+    bempedoico:{ mol:"bempedoico", nome:"Acido bempedoico", sott:"inibitore dell'ATP-citrato liasi, per bocca", usi:"bempedoico", epat:true, egfr:true, fegCrit:true, fissa:true, fnNo:true,
       ind:[ IND("g", "Dose unica", "", 180, "<b>180 mg/die</b>, la sola dose" + pg(FU(4367)) + ". La scheda coincide: una compressa al giorno, con o senza cibo, senza titolazione" + st("bem", "4.2"), FU(4367), "180 mg/die, una compressa, senza titolazione") ],
       it:"<b>In commercio</b>, anche con ezetimibe; <b>in carenza</b> dal 25/09/2026 e, con ezetimibe, dal 28/10/2026, ancora segnalata" + pg(AIFA), sch:"acido bempedoico · EMA · 23/02/2026; con ezetimibe, EMA",
-      grav:"Controindicato in gravidanza, sospendere prima del concepimento; allattamento: al lattante circa lo 0,5% della dose, «può essere considerato»" + st("bem", "4.3, 4.6"),
+      grav:"Controindicato in gravidanza; contraccezione efficace durante il trattamento; sospendere prima del concepimento; allattamento: al lattante circa lo 0,5% della dose, «può essere considerato»" + st("bem", "4.3, 4.6"),
       ci:"Gravidanza; con la simvastatina oltre 40 mg" + st("bem", "4.3") + ". Storia di gotta: cautela, non una controindicazione assoluta" + pg(FU(4368)) + "; la scheda chiede di interromperlo con iperuricemia e sintomi di gotta" + st("bem", "4.4") + ".",
       mon:"Test epatici all'inizio; transaminasi oltre 3 volte il limite persistenti: sospendere; acido urico; con i fibrati trigliceridi e HDL-C; reazioni avverse nella compromissione renale severa e in dialisi" + st("bem", "4.4") + ". Creatinina e acido urico salgono un poco" + st("bem", "4.5") + ".",
       inc:["<b>Quanto toglie.</b> Il FU: da solo circa il 23%, sopra la statina circa il 18%, con l'ezetimibe in combinazione fissa il 38%" + pg(FU(4367)) + "; la 2019 scriveva circa il 30% e il 50%. La combinazione che basta per l'obiettivo è nel Tool Combinazione LDL."] },
 
-    bemp_eze:{ mol:"bemp_eze", nome:"Acido bempedoico/ezetimibe", sott:"combinazione fissa", usi:"bemp_eze", epat:true, egfr:true, fegCrit:true, fissa:true,
+    bemp_eze:{ mol:"bemp_eze", nome:"Acido bempedoico/ezetimibe", sott:"combinazione fissa", usi:"bemp_eze", epat:true, egfr:true, fegCrit:true, fissa:true, fnNo:true,
       ind:[ IND("g", "Dose unica", "", 180, "<b>180/10 mg</b>, una compressa al giorno; 2 ore prima o 4 ore dopo un sequestrante" + st("bmz", "4.2") + ". LDL-C circa −38%" + pg(FU(4367)), SC.bmz + ", § 4.2", "180/10 mg, una compressa al giorno") ],
       it:"<b>In commercio</b>; <b>in carenza</b> dal 28/10/2026, ancora segnalata" + pg(AIFA), sch:"acido bempedoico/ezetimibe · EMA",
-      grav:"Controindicato in gravidanza (l'acido bempedoico)" + st("bem", "4.3, 4.6"),
+      grav:"Controindicato in gravidanza; contraccezione efficace durante il trattamento (l'acido bempedoico)" + st("bem", "4.3, 4.6"),
       ci:"Quelle dell'acido bempedoico; Child-Pugh B o C: non raccomandata, per l'ezetimibe" + st("bmz", "4.2") + ".",
       mon:"Quelli dell'acido bempedoico e dell'ezetimibe.",
       inc:["<b>Rene.</b> Come l'acido bempedoico: lettura nostra, la nota letta non riporta una regola propria della combinazione (prontuario, gruppo 4)."] },
@@ -1498,7 +1498,7 @@ html.js.motore-ko #nomotore{display:block}
     if (p === "pian" || p === "grav" || p === "all") return RN("no", "<b>" + { pian:"Gravidanza pianificata", grav:"Gravidanza", all:"Allattamento" }[p] + ":</b> nessun ipolipemizzante" + pg(E19(152)) + "." + sc + " " + NDS + (F.stat && p !== "all" ? ECC_GRAV : "") + (F.mol === "colestiramina" ? " Nell'FH grave la 2019 lascia considerare i sequestranti e l'aferesi" + pg(E19(152)) + ", ma la scheda della colestiramina la controindica: vale la scheda." : ""));
     if (p === "fn") {
       if (F.stat) return RN("no", "<b>In premenopausa senza una contraccezione adeguata:</b> la statina non è raccomandata, con o senza diabete, III C" + pg("ESC 2021, p. 3279; " + E19(169)) + "." + sc + " " + NDS + ECC_GRAV);
-      if (F.fnNo) return RN("no", "<b>In età fertile senza una contraccezione efficace:</b> la scheda la chiede." + sc + " " + NDS);
+      if (F.fnNo) return RN("no", "<b>In età fertile senza una contraccezione efficace:</b> la scheda la chiede" + (/^bemp/.test(F.mol) ? ", e la ESC 2025 la raccomanda a chi prende l'acido bempedoico" + pg("ESC 2025 gravidanza, p. 4493") : "") + "." + sc + " " + NDS);
       return RN("cau", "<b>In età fertile senza una contraccezione efficace:</b> se arriva una gravidanza, nessun ipolipemizzante" + pg(E19(152)) + "." + sc);
     }
     if (p === "fc") return RN("ok", "In età fertile, con una contraccezione efficace: se arriva una gravidanza si sospende" + pg(E19(152)) + "." + sc);
